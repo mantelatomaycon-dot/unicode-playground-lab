@@ -1,10 +1,10 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="pt-BR"&gt;
-&lt;head&gt;
-&lt;meta charset="UTF-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-&lt;title&gt;Unicode Playground&lt;/title&gt;
-&lt;style&gt;
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unicode Playground</title>
+<style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--neon-pink:#ff2d95;--neon-cyan:#00f0ff;--neon-green:#39ff14;--neon-yellow:#fff01f;--neon-purple:#bf00ff;--bg-dark:#0a0a1a;--bg-card:#12122a;--text-main:#e0e0ff}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg-dark);color:var(--text-main);min-height:100vh;padding:20px}
@@ -39,54 +39,54 @@ h1{text-align:center;font-size:2.2em;background:linear-gradient(90deg,var(--neon
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 footer{text-align:center;padding:20px;color:#555577;font-size:.85em}
 @media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px}.symbol-btn .char{font-size:1.4em}h1{font-size:1.5em}.kaomoji-preview{font-size:1.8em}}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;Unicode Playground&lt;/h1&gt;
-&lt;p class="subtitle"&gt;Laboratório interativo de símbolos, kaomojis e experimentos criativos com Unicode&lt;/p&gt;
-&lt;div class="search-area" role="search" aria-label="Buscar símbolos"&gt;
-&lt;input type="search" id="searchInput" placeholder="Buscar símbolos por nome ou categoria..." aria-label="Campo de busca de símbolos"&gt;
-&lt;/div&gt;
-&lt; av class="category-tabs" role="tablist" aria-label="Categorias de símbolos"&gt;
-&lt;button role="tab" aria-selected="true" class="active" data-category="todos" onclick="filterCategory('todos',this)"&gt;Todos&lt;/button&gt;
-&lt;button role="tab" aria-selected="false" data-category="matematica" onclick="filterCategory('matematica',this)"&gt;Matemática&lt;/button&gt;
-&lt;button role="tab" aria-selected="false" data-category="setas" onclick="filterCategory('setas',this)"&gt;Setas&lt;/button&gt;
-&lt;button role="tab" aria-selected="false" data-category="emojis" onclick="filterCategory('emojis',this)"&gt;Emojis&lt;/button&gt;
-&lt;button role="tab" aria-selected="false" data-category="simbolos" onclick="filterCategory('simbolos',this)"&gt;Símbolos&lt;/button&gt;
-&lt;button role="tab" aria-selected="false" data-category="moeda" onclick="filterCategory('moeda',this)"&gt;Moedas&lt;/button&gt;
-&lt;button role="tab" aria-selected="false" data-category="gregos" onclick="filterCategory('gregos',this)"&gt;Gregos&lt;/button&gt;
-&lt;/nav&gt;
-&lt;div class="grid" id="symbolGrid" role="grid" aria-label="Grade de símbolos Unicode"&gt;&lt;/div&gt;
-&lt;h2 class="section-title"&gt;🎭 Construtor de Kaomoji&lt;/h2&gt;
-&lt;div class="kaomoji-builder"&gt;
-&lt;label for="kaomojiOlho1"&gt;Olho Esquerdo&lt;/label&gt;
-&lt;input type="text" id="kaomojiOlho1" value="°" aria-label="Olho esquerdo do kaomoji"&gt;
-&lt;label for="kaomojiBoca"&gt;Boca&lt;/label&gt;
-&lt;input type="text" id="kaomojiBoca" value="▽" aria-label="Boca do kaomoji"&gt;
-&lt;label for="kaomojiOlho2"&gt;Olho Direito&lt;/label&gt;
-&lt;input type="text" id="kaomojiOlho2" value="°" aria-label="Olho direito do kaomoji"&gt;
-&lt;div class="kaomoji-preview" id="kaomojiPreview" aria-live="polite" aria-label="Pré-visualização do kaomoji"&gt;°▽°&lt;/div&gt;
-&lt;h3 style="color:var(--neon-yellow);margin:15px 0 10px;text-align"&gt;Kaomojis Prontos&lt;/h3&gt;
-&lt;div class="kaomoji-list" role="group" aria-label="Lista de kaomojis prontos"&gt;
-&lt;button onclick="addKaomoji('(ʘ‿ʘ)')" aria-label="Kaomoji feliz" &gt;(ʘ‿ʘ)&lt;/button&gt;
-&lt;button onclick="addKaomoji('(◕‿◕)')" aria-label="Kaomoji sorridente"&gt;(◕‿◕)&lt;/button&gt;
-&lt;button onclick="addKaomoji('(≧◡≦)')" aria-label="Kaomoji animado"&gt;(≧◡≦)&lt;/button&gt;
-&lt;button onclick="addKaomoji('(╯°□°)╯︵ ┻━┻')" aria-label="Kaomoji com mesa"&gt;(╯°□°)╯︵ ┻━┻&lt;/button&gt;
-&lt;button onclick="addKaomoji('¯\_(ツ)_/¯')" aria-label="Kaomoji shrug"&gt;¯\_(ツ)_/¯&lt;/button&gt;
-&lt;button onclick="addKaomoji('( ͡° ͜ʖ ͡°)')" aria-label="Kaomoji lenny"&gt;( ͡° ͜ʖ ͡°)&lt;/button&gt;
-&lt;button onclick="addKaomoji('(・_・;)')" aria-label="Kaomoji triste"&gt;(・_・;)&lt;/button&gt;
-&lt;button onclick="addKaomoji('(ノ◕ヮ◕)ノ*:・゚✧')" aria-label="Kaomoji animado2"&gt;(ノ◕ヮ◕)ノ*:・゚✧&lt;/button&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;h2 class="section-title"&gt;✨ Pré-visualização de Texto Personalizado&lt;/h2&gt;
-&lt;div class="text-preview"&gt;
-&lt;label for="customText"&gt;Digite seu texto para pré-visualizar:&lt;/label&gt;
-&lt;textarea id="customText" placeholder="Digite algo interessante..." aria-label="Texto personalizado para pré-visualização" oninput="updateTextPreview()"&gt;&lt;/textarea&gt;
-&lt;div class="preview-box" id="textPreviewBox" aria-live="polite" aria-label="Pré-visualização do texto personalizado"&gt;Seu texto aparecerá aqui...&lt;/div&gt;
-&lt;/div&gt;
-&lt;footer&gt;Feito com 💜 e Unicode • Unicode Playground © 2024&lt;/footer&gt;
-&lt;div class="toast" id="toast" role="alert" aria-live="assertive"&gt;&lt;/div&gt;
-&lt;script&gt;
+</style>
+</head>
+<body>
+<h1>Unicode Playground</h1>
+<p class="subtitle">Laboratório interativo de símbolos, kaomojis e experimentos criativos com Unicode</p>
+<div class="search-area" role="search" aria-label="Buscar símbolos">
+<input type="search" id="searchInput" placeholder="Buscar símbolos por nome ou categoria..." aria-label="Campo de busca de símbolos">
+</div>
+<nav class="category-tabs" role="tablist" aria-label="Categorias de símbolos">
+<button role="tab" aria-selected="true" class="active" data-category="todos" onclick="filterCategory('todos',this)">Todos</button>
+<button role="tab" aria-selected="false" data-category="matematica" onclick="filterCategory('matematica',this)">Matemática</button>
+<button role="tab" aria-selected="false" data-category="setas" onclick="filterCategory('setas',this)">Setas</button>
+<button role="tab" aria-selected="false" data-category="emojis" onclick="filterCategory('emojis',this)">Emojis</button>
+<button role="tab" aria-selected="false" data-category="simbolos" onclick="filterCategory('simbolos',this)">Símbolos</button>
+<button role="tab" aria-selected="false" data-category="moeda" onclick="filterCategory('moeda',this)">Moedas</button>
+<button role="tab" aria-selected="false" data-category="gregos" onclick="filterCategory('gregos',this)">Gregos</button>
+</nav>
+<div class="grid" id="symbolGrid" role="grid" aria-label="Grade de símbolos Unicode"></div>
+<h2 class="section-title">🎭 Construtor de Kaomoji</h2>
+<div class="kaomoji-builder">
+<label for="kaomojiOlho1">Olho Esquerdo</label>
+<input type="text" id="kaomojiOlho1" value="°" aria-label="Olho esquerdo do kaomoji">
+<label for="kaomojiBoca">Boca</label>
+<input type="text" id="kaomojiBoca" value="▽" aria-label="Boca do kaomoji">
+<label for="kaomojiOlho2">Olho Direito</label>
+<input type="text" id="kaomojiOlho2" value="°" aria-label="Olho direito do kaomoji">
+<div class="kaomoji-preview" id="kaomojiPreview" aria-live="polite" aria-label="Pré-visualização do kaomoji">°▽°</div>
+<h3 style="color:var(--neon-yellow);margin:15px 0 10px;text-align:center">Kaomojis Prontos</h3>
+<div class="kaomoji-list" role="group" aria-label="Lista de kaomojis prontos">
+<button onclick="addKaomoji('(ʘ‿ʘ)')" aria-label="Kaomoji feliz" >(ʘ‿ʘ)</button>
+<button onclick="addKaomoji('(◕‿◕)')" aria-label="Kaomoji sorridente">(◕‿◕)</button>
+<button onclick="addKaomoji('(≧◡≦)')" aria-label="Kaomoji animado">(≧◡≦)</button>
+<button onclick="addKaomoji('(╯°□°)╯︵ ┻━┻')" aria-label="Kaomoji com mesa">(╯°□°)╯︵ ┻━┻</button>
+<button onclick="addKaomoji('¯\_(ツ)_/¯')" aria-label="Kaomoji shrug">¯\_(ツ)_/¯</button>
+<button onclick="addKaomoji('( ͡° ͜ʖ ͡°)')" aria-label="Kaomoji lenny">( ͡° ͜ʖ ͡°)</button>
+<button onclick="addKaomoji('(・_・;)')" aria-label="Kaomoji triste">(・_・;)</button>
+<button onclick="addKaomoji('(ノ◕ヮ◕)ノ*:・゚✧')" aria-label="Kaomoji animado2">(ノ◕ヮ◕)ノ*:・゚✧</button>
+</div>
+</div>
+<h2 class="section-title">✨ Pré-visualização de Texto Personalizado</h2>
+<div class="text-preview">
+<label for="customText">Digite seu texto para pré-visualizar:</label>
+<textarea id="customText" placeholder="Digite algo interessante..." aria-label="Texto personalizado para pré-visualização" oninput="updateTextPreview()"></textarea>
+<div class="preview-box" id="textPreviewBox" aria-live="polite" aria-label="Pré-visualização do texto personalizado">Seu texto aparecerá aqui...</div>
+</div>
+<footer>Feito com 💜 e Unicode • Unicode Playground © 2024</footer>
+<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+<script>
 const symbols=[
 {char:'α',name:'Alfa',cat:'gregos'},{char:'β',name:'Beta',cat:'gregos'},{char:'γ',name:'Gama',cat:'gregos'},{char:'δ',name:'Delta',cat:'gregos'},{char:'ε',name:'Épsilon',cat:'gregos'},{char:'θ',name:'Teta',cat:'gregos'},{char:'λ',name:'Lambda',cat:'gregos'},{char:'π',name:'Pi',cat:'gregos'},{char:'σ',name:'Sigma',cat:'gregos'},{char:'φ',name:'Fi',cat:'gregos'},{char:'ω',name:'Ômega',cat:'gregos'},{char:'Δ',name:'Delta Maiúsculo',cat:'gregos'},{char:'Σ',name:'Sigma Maiúsculo',cat:'gregos'},{char:'Ω',name:'Ômega Maiúsculo',cat:'gregos'},
 {char:'±',name:'Mais ou Menos',cat:'matematica'},{char:'×',name:'Vezes',cat:'matematica'},{char:'÷',name:'Dividido',cat:'matematica'},{char:'≠',name:'Diferente',cat:'matematica'},{char:'≤',name:'Menor ou Igual',cat:'matematica'},{char:'≥',name:'Maior ou Igual',cat:'matematica'},{char:'∞',name:'Infinito',cat:'matematica'},{char:'∑',name:'Somatório',cat:'matematica'},{char:'√',name:'Raiz Quadrada',cat:'matematica'},{char:'∫',name:'Integral',cat:'matematica'},{char:'∂',name:'Parcial',cat:'matematica'},{char:'∇',name:'Nabla',cat:'matematica'},{char:'≈',name:'Aproximadamente',cat:'matematica'},{char:'≡',name:'Idêntico',cat:'matematica'},{char:'∈',name:'Pertence',cat:'matematica'},{char:'∉',name:'Não Pertence',cat:'matematica'},{char:'⊂',name:'Contido',cat:'matematica'},{char:'⊃',name:'Contém',cat:'matematica'},{char:'∅',name:'Vazio',cat:'matematica'},{char:'∀',name:'Para Todo',cat:'matematica'},{char:'∃',name:'Existe',cat:'matematica'},
@@ -95,12 +95,12 @@ const symbols=[
 {char:'€',name:'Euro',cat:'moeda'},{char:'£',name:'Libra',cat:'moeda'},{char:'¥',name:'Yen',cat:'moeda'},{char:'¢',name:'Centavo',cat:'moeda'},{char:'₽',name:'Rublo',cat:'moeda'},{char:'₿',name:'Bitcoin',cat:'moeda'},{char:'₩',name:'Won',cat:'moeda'},{char:'₪',name:'Novo Séquer',cat:'moeda'},{char:'₹',name:'Rúpia',cat:'moeda'},{char:'₺',name:'Lira Turca',cat:'moeda'},
 {char:'❤',name:'Coração',cat:'emojis'},{char:'💜',name:'Coração Roxo',cat:'emojis'},{char:'💙',name:'Coração Azul',cat:'emojis'},{char:'💚',name:'Coração Verde',cat:'emojis'},{char:'💛',name:'Coração Amarelo',cat:'emojis'},{char:'🧡',name:'Coração Laranja',cat:'emojis'},{char:'🖤',name:'Coração Preto',cat:'emojis'},{char:'💖',name:'Coração Brilhante',cat:'emojis'},{char:'💝',name:'Coração Laço',cat:'emojis'},{char:'✨',name:'Brilhos',cat:'emojis'},{char:'⭐',name:'Estrela Brilhante',cat:'emojis'},{char:'🌈',name:'Arco-íris',cat:'emojis'},{char:'🔥',name:'Fogo',cat:'emojis'},{char:'💫',name:'Estrela Cadente',cat:'emojis'},{char:'🎵',name:'Nota com Simbolo',cat:'emojis'},{char:'🎶',name:'Notas Musiciais',cat:'emojis'},{char:'🦋',name:'Borboleta',cat:'emojis'},{char:'🌸',name:'Flor de Cerejeira',cat:'emojis'}
 ];
-function renderGrid(filtered){const grid=document.getElementById('symbolGrid');grid.innerHTML='';filtered.forEach(s=&gt;{const btn=document.createElement('button');btn.className='symbol-btn';btn.setAttribute('role','gridcell');btn.setAttribute('aria-label','Copiar '+s.name);btn.innerHTML='&lt;span class="char"&gt;'+s.char+'&lt;/span&gt;&lt;span class="name"&gt;'+s.name+'&lt;/span&gt;';btn.addEventListener('click',()=&gt;copyToClipboard(s.char));grid.appendChild(btn)})}
-function copyToClipboard(text){navigator.clipboard.writeText(text).then(()=&gt;showToast('Copiado: '+text)).catch(()=&gt;{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('Copiado: '+text)})}
-function showToast(msg){const toast=document.getElementById('toast');toast.textContent=msg;toast.classList.add('show');setTimeout(()=&gt;toast.classList.remove('show'),2000)}
+function renderGrid(filtered){const grid=document.getElementById('symbolGrid');grid.innerHTML='';filtered.forEach(s=>{const btn=document.createElement('button');btn.className='symbol-btn';btn.setAttribute('role','gridcell');btn.setAttribute('aria-label','Copiar '+s.name);btn.innerHTML='<span class="char">'+s.char+'</span><span class="name">'+s.name+'</span>';btn.addEventListener('click',()=>copyToClipboard(s.char));grid.appendChild(btn)})}
+function copyToClipboard(text){navigator.clipboard.writeText(text).then(()=>showToast('Copiado: '+text)).catch(()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('Copiado: '+text)})}
+function showToast(msg){const toast=document.getElementById('toast');toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2000)}
 let currentCategory='todos';
-function filterCategory(cat,btn){currentCategory=cat;document.querySelectorAll('.category-tabs button').forEach(b=&gt;{b.classList.remove('active');b.setAttribute('aria-selected','false')});btn.classList.add('active');btn.setAttribute('aria-selected','true');filterSymbols()}
-function filterSymbols(){const query=document.getElementById('searchInput').value.toLowerCase();let filtered=symbols;if(currentCategory!=='todos')filtered=filtered.filter(s=&gt;s.cat===currentCategory);if(query)filtered=filtered.filter(s=&gt;s.name.toLowerCase().includes(query)||s.char.includes(query));renderGrid(filtered)}
+function filterCategory(cat,btn){currentCategory=cat;document.querySelectorAll('.category-tabs button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});btn.classList.add('active');btn.setAttribute('aria-selected','true');filterSymbols()}
+function filterSymbols(){const query=document.getElementById('searchInput').value.toLowerCase();let filtered=symbols;if(currentCategory!=='todos')filtered=filtered.filter(s=>s.cat===currentCategory);if(query)filtered=filtered.filter(s=>s.name.toLowerCase().includes(query)||s.char.includes(query));renderGrid(filtered)}
 document.getElementById('searchInput').addEventListener('input',filterSymbols);
 function updateKaomoji(){const o1=document.getElementById('kaomojiOlho1').value;const boca=document.getElementById('kaomojiBoca').value;const o2=document.getElementById('kaomojiOlho2').value;document.getElementById('kaomojiPreview').textContent=o1+boca+o2}
 document.getElementById('kaomojiOlho1').addEventListener('input',updateKaomoji);
@@ -109,6 +109,6 @@ document.getElementById('kaomojiOlho2').addEventListener('input',updateKaomoji);
 function addKaomoji(k){document.getElementById('kaomojiPreview').textContent=k;copyToClipboard(k)}
 function updateTextPreview(){const text=document.getElementById('customText').value;document.getElementById('textPreviewBox').textContent=text||'Seu texto aparecerá aqui...'}
 renderGrid(symbols);
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+</script>
+</body>
+</html>
